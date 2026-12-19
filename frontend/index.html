@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisualCrypto</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&family=Share+Tech+Mono&family=Rajdhani:wght@300;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/startup.css">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+<div id="startup">
+  <canvas id="rain-canvas"></canvas>
+  <div id="brand-overlay">
+    <div id="logo-wrap">
+      <div class="brand-hex">0x56 49 53 55 41 4C</div>
+      <div class="brand-name">Visual<span>Crypto</span></div>
+      <div class="brand-tagline">Decode the invisible</div>
+    </div>
+  </div>
+  <div id="progress-bar">
+    <div class="bar-label">
+      <span>INITIALIZING SYSTEM</span>
+      <span id="pct">0%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+  </div>
+  <button id="enter-btn">ENTER THE MATRIX</button>
+</div>
+
+<!-- YOUR ORIGINAL APP (hidden until startup completes) -->
+<div id="main-app" style="display:none;">
+  <div class="scanlines"></div>
+  <div class="grid-bg"></div>
+  <div class="app">
+
+<nav>
+  <div class="logo" onclick="goPage('home')" title="Back to Home">Visual<em>Crypto</em></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home',this)">Home</button>
+    <button class="nav-tab" onclick="showPage('sim',this)">Simulator</button>
+    <button class="nav-tab" onclick="showPage('foundations',this)">Foundations</button>
+    <button class="nav-tab" onclick="showPage('keymgmt',this)">Key Mgmt</button>
+    <button class="nav-tab" onclick="showPage('bitops',this)">Bit Ops</button>
+    <button class="nav-tab" onclick="showPage('modes',this)">Block Modes</button>
+    <button class="nav-tab" onclick="showPage('attacks',this)">Attack Lab</button>
+    <button class="nav-tab" onclick="showPage('asymadv',this)">Asym. Adv.</button>
+    <button class="nav-tab" onclick="showPage('hashadv',this)">Hash Adv.</button>
+    <button class="nav-tab" onclick="showPage('auth',this)">Auth Systems</button>
+    <button class="nav-tab" onclick="showPage('quantum',this)">Quantum</button>
+    <button class="nav-tab" onclick="showPage('frontiers',this)">Frontiers</button>
+    <button class="nav-tab" onclick="showPage('pki',this)">PKI & TLS</button>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-jump-btn" onclick="openQuickJump()" title="Quick Jump (Ctrl+K or /)">🔍 Jump <span class="nav-jump-kbd">Ctrl+K</span></button>
+    <button class="nav-prog-pill" onclick="openQuickJump()" title="Topics explored">✓ <span id="nav-progress-txt">0/31</span></button>
+  </div>
+</nav>
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-badge">⬡ INTERACTIVE CRYPTOGRAPHY PLATFORM ⬡</div>
+    <h1>Understand <em>Cryptography</em><br>Through Simulation</h1>
+    <p>// Step-by-step visual engines for every major cipher, protocol, attack</p>
+    <p>Made by Nishant Jaiswal</p>
+    <div class="pills">
+      <span class="pill p-teal">22 Modules</span><span class="pill p-blue">100+ Algorithms</span>
+      <span class="pill p-pink">CIA Triad · Formal Attack Models</span>
+      <span class="pill p-amber">Key Lifecycle · Shamir 3-Pass</span>
+      <span class="pill p-red">SPN · P-Box · S-Box · Confusion/Diffusion</span>
+      <span class="pill p-violet">ZKP · HE · MPC · Post-Quantum</span>
+    </div>
+  </div>
+  <div class="home-tracker-bar">
+    <div class="home-tracker-card">
+      <div class="home-prog-row">
+        <span style="font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:700;" id="home-progress-txt">0 of 31 topics explored (0%)</span>
+        <div class="home-prog-track"><div class="home-prog-fill" id="home-progress-fill"></div></div>
+        <button class="btn btn-sec" style="padding:4px 10px;font-size:10px;" onclick="resetProgress()">↺ Reset Progress</button>
+      </div>
+      <div class="home-recent-row" id="home-recent"></div>
+    </div>
+  </div>
+  <div class="home-controls">
+    <div class="home-filters">
+      <button class="filter-pill active" data-cat="all" onclick="filterHomeCards('all',this)">All</button>
+      <button class="filter-pill" data-cat="foundations" onclick="filterHomeCards('foundations',this)">Foundations</button>
+      <button class="filter-pill" data-cat="ciphers" onclick="filterHomeCards('ciphers',this)">Ciphers &amp; Symmetric</button>
+      <button class="filter-pill" data-cat="asymmetric" onclick="filterHomeCards('asymmetric',this)">Asymmetric</button>
+      <button class="filter-pill" data-cat="hashing" onclick="filterHomeCards('hashing',this)">Hashing &amp; Auth</button>
+      <button class="filter-pill" data-cat="attacks" onclick="filterHomeCards('attacks',this)">Attacks</button>
+      <button class="filter-pill" data-cat="frontiers" onclick="filterHomeCards('frontiers',this)">Quantum &amp; Frontiers</button>
+    </div>
+    <input type="text" class="home-search-in" id="home-search" placeholder="Filter modules or press Ctrl+K…" oninput="filterHomeCards(getActiveHomeCat())">
+  </div>
+  <div class="modules-grid">
+    <div class="mod-card" data-cat="foundations" data-track="page:foundations" onclick="goPage('foundations')"><span class="mod-icon">🛡️</span><div class="mod-title">Security Foundations</div><div class="mod-sub">CIA Triad · Attack Models · Dancing Men</div><span class="pill p-amber">Unit 1</span></div>
+    <div class="mod-card" data-cat="foundations" data-track="page:keymgmt" onclick="goPage('keymgmt')"><span class="mod-icon">🔑</span><div class="mod-title">Key Management</div><div class="mod-sub">Lifecycle · Shamir 3-Pass · Conference Keys</div><span class="pill p-teal">Unit 2</span></div>
+    <div class="mod-card" data-cat="foundations" data-track="page:bitops" onclick="goPage('bitops')"><span class="mod-icon">🔬</span><div class="mod-title">Bit-Level Components</div><div class="mod-sub">P-Box · S-Box · SPN · Confusion/Diffusion</div><span class="pill p-blue">Unit 3</span></div>
+    <div class="mod-card" data-cat="ciphers" data-track="sim:caesar" onclick="goSim('caesar')"><span class="mod-icon">🔤</span><div class="mod-title">Classical Ciphers</div><div class="mod-sub">Caesar · Vigenère · Playfair · Hill · Rail Fence</div><span class="pill p-amber">12 ciphers</span></div>
+    <div class="mod-card" data-cat="ciphers" data-track="sim:aes" onclick="goSim('aes')"><span class="mod-icon">🔒</span><div class="mod-title">Symmetric Crypto</div><div class="mod-sub">AES · DES · ChaCha20 · Blowfish</div><span class="pill p-teal">8 algorithms</span></div>
+    <div class="mod-card" data-cat="asymmetric" data-track="sim:rsa" onclick="goSim('rsa')"><span class="mod-icon">🗝️</span><div class="mod-title">Asymmetric Crypto</div><div class="mod-sub">RSA · ElGamal · ECC · Rabin</div><span class="pill p-blue">Prime-validated</span></div>
+    <div class="mod-card" data-cat="asymmetric" data-track="sim:dh" onclick="goSim('dh')"><span class="mod-icon">🤝</span><div class="mod-title">Key Exchange</div><div class="mod-sub">DH · ECDH · STS · Shamir</div><span class="pill p-teal">5 protocols</span></div>
+    <div class="mod-card" data-cat="hashing" data-track="sim:hash" onclick="goSim('hash')"><span class="mod-icon">🔢</span><div class="mod-title">Hash Functions</div><div class="mod-sub">SHA-256 · MD5 · BLAKE · Avalanche</div><span class="pill p-violet">9 algorithms</span></div>
+    <div class="mod-card" data-cat="attacks" data-track="page:asymadv" onclick="goPage('asymadv')"><span class="mod-icon">⚔️</span><div class="mod-title">RSA Attack Lab</div><div class="mod-sub">Small primes · Low-e · Common modulus · ECC ECDLP</div><span class="pill p-red">Unit 4</span></div>
+    <div class="mod-card" data-cat="hashing" data-track="page:hashadv" onclick="goPage('hashadv')"><span class="mod-icon">🔐</span><div class="mod-title">Hash & Auth Adv.</div><div class="mod-sub">SHA-512 · Birthday · DSS/DSA · Schnorr · CHAP</div><span class="pill p-blue">Unit 5</span></div>
+    <div class="mod-card" data-cat="frontiers" data-track="page:frontiers" onclick="goPage('frontiers')"><span class="mod-icon">🚀</span><div class="mod-title">Crypto Frontiers</div><div class="mod-sub">Homomorphic · MPC · ZKP · Obfuscation</div><span class="pill p-violet">Unit 6 NEW</span></div>
+    <div class="mod-card" data-cat="ciphers" data-track="page:modes" onclick="goPage('modes')"><span class="mod-icon">📦</span><div class="mod-title">Block Cipher Modes</div><div class="mod-sub">ECB · CBC · CTR · GCM</div><span class="pill p-pink">7 modes</span></div>
+    <div class="mod-card" data-cat="attacks" data-track="page:attacks" onclick="goPage('attacks')"><span class="mod-icon">💀</span><div class="mod-title">Attack Lab</div><div class="mod-sub">Brute Force · Freq · Rainbow · MITM · Padding Oracle</div><span class="pill p-red">15 attacks</span></div>
+    <div class="mod-card" data-cat="hashing" data-track="page:auth" onclick="goPage('auth')"><span class="mod-icon">🛡️</span><div class="mod-title">Auth Systems</div><div class="mod-sub">TOTP · OAuth · Kerberos · SSO · MFA</div><span class="pill p-amber">10 protocols</span></div>
+    <div class="mod-card" data-cat="frontiers" data-track="page:quantum" onclick="goPage('quantum')"><span class="mod-icon">⚛️</span><div class="mod-title">Quantum Crypto</div><div class="mod-sub">BB84 · QKD · Shor's · Post-Quantum</div><span class="pill p-violet">NEW</span></div>
+    <div class="mod-card" data-cat="hashing" data-track="page:pki" onclick="goPage('pki')"><span class="mod-icon">🏛️</span><div class="mod-title">PKI & TLS</div><div class="mod-sub">X.509 · CA Chain · TLS Handshake · OCSP</div><span class="pill p-blue">HTTPS</span></div>
+    <div class="mod-card" data-cat="asymmetric" data-track="sim:ecc" onclick="goSim('ecc')"><span class="mod-icon">📈</span><div class="mod-title">Elliptic Curves</div><div class="mod-sub">Point Add · Doubling · ECDH · ECDSA</div><span class="pill p-pink">Interactive</span></div>
+  </div>
+</div>
+
+<!-- SIMULATOR -->
+<div class="page" id="page-sim">
+  <div class="sim-layout">
+    <div class="sidebar">
+      <div class="sidebar-search">
+        <input type="text" id="sim-filter" placeholder="Filter algorithms…" oninput="filterSidebar(this.value)">
+      </div>
+      <div class="grp-title">Classical</div>
+      <div class="algo-item active" onclick="selAlgo('caesar')" id="a-caesar"><div class="algo-dot" style="background:var(--amber)"></div>Caesar</div>
+      <div class="algo-item" onclick="selAlgo('vigenere')" id="a-vigenere"><div class="algo-dot" style="background:var(--accent3)"></div>Vigenère</div>
+      <div class="algo-item" onclick="selAlgo('playfair')" id="a-playfair"><div class="algo-dot" style="background:var(--violet)"></div>Playfair</div>
+      <div class="algo-item" onclick="selAlgo('hill')" id="a-hill"><div class="algo-dot" style="background:var(--amber)"></div>Hill Cipher</div>
+      <div class="algo-item" onclick="selAlgo('railfence')" id="a-railfence"><div class="algo-dot" style="background:var(--accent2)"></div>Rail Fence</div>
+      <div class="algo-item" onclick="selAlgo('affine')" id="a-affine"><div class="algo-dot" style="background:var(--teal)"></div>Affine</div>
+      <div class="algo-item" onclick="selAlgo('columnar')" id="a-columnar"><div class="algo-dot" style="background:var(--accent3)"></div>Columnar Trans.</div>
+      <div class="algo-item" onclick="selAlgo('otp')" id="a-otp"><div class="algo-dot" style="background:var(--violet)"></div>One-Time Pad</div>
+      <div class="grp-title">Symmetric</div>
+      <div class="algo-item" onclick="selAlgo('aes')" id="a-aes"><div class="algo-dot" style="background:var(--accent)"></div>AES-128</div>
+      <div class="algo-item" onclick="selAlgo('des')" id="a-des"><div class="algo-dot" style="background:var(--amber)"></div>DES</div>
+      <div class="algo-item" onclick="selAlgo('chacha')" id="a-chacha"><div class="algo-dot" style="background:var(--teal)"></div>ChaCha20</div>
+      <div class="algo-item" onclick="selAlgo('feistel')" id="a-feistel"><div class="algo-dot" style="background:var(--accent2)"></div>Feistel Network</div>
+      <div class="algo-item" onclick="selAlgo('xor')" id="a-xor"><div class="algo-dot" style="background:var(--teal)"></div>XOR / OTP</div>
+      <div class="grp-title">Asymmetric</div>
+      <div class="algo-item" onclick="selAlgo('rsa')" id="a-rsa"><div class="algo-dot" style="background:var(--accent3)"></div>RSA</div>
+      <div class="algo-item" onclick="selAlgo('elgamal')" id="a-elgamal"><div class="algo-dot" style="background:var(--violet)"></div>ElGamal</div>
+      <div class="algo-item" onclick="selAlgo('rabin')" id="a-rabin"><div class="algo-dot" style="background:var(--amber)"></div>Rabin</div>
+      <div class="algo-item" onclick="selAlgo('ecc')" id="a-ecc"><div class="algo-dot" style="background:var(--accent)"></div>ECC</div>
+      <div class="algo-item" onclick="selAlgo('dh')" id="a-dh"><div class="algo-dot" style="background:var(--teal)"></div>Diffie-Hellman</div>
+      <div class="grp-title">Hash & MAC</div>
+      <div class="algo-item" onclick="selAlgo('hash')" id="a-hash"><div class="algo-dot" style="background:var(--accent)"></div>SHA-256</div>
+      <div class="algo-item" onclick="selAlgo('hmac')" id="a-hmac"><div class="algo-dot" style="background:var(--accent2)"></div>HMAC</div>
+    </div>
+    <div class="sim-main">
+      <div class="sim-context-bar">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <button class="sim-step-btn mobile-only" onclick="toggleSimSidebar()" id="sim-menu-btn">☰ Algos</button>
+          <div id="sim-breadcrumb" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Simulator</div>
+        </div>
+        <div class="sim-step-btns">
+          <button class="sim-step-btn" onclick="stepSim(-1)">← Prev</button>
+          <button class="sim-step-btn" onclick="stepSim(1)">Next →</button>
+        </div>
+      </div>
+      <div class="speed-bar">
+        <label>⚡ SIM SPEED</label>
+        <input type="range" min="1" max="5" value="3" id="sim-speed" oninput="updateSpeedLabel()">
+        <span class="speed-val" id="speed-lbl">1×</span>
+        <span style="font-size:10px;color:var(--text3);font-family:var(--mono);margin-left:8px;">Slow ←→ Fast</span>
+      </div>
+      <div id="all-panels"></div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 1: FOUNDATIONS -->
+<div class="page" id="page-foundations">
+  <div style="padding:20px;">
+    <div style="font-size:20px;font-weight:800;margin-bottom:4px;">🛡️ Unit 1 — Security Foundations</div>
+    <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:20px;">CIA Triad · Security Models · Attack Classifications · Historical Ciphers</div>
+    <div id="foundations-display"></div>
+  </div>
+</div>
+
+<!-- UNIT 2: KEY MANAGEMENT -->
+<div class="page" id="page-keymgmt">
+  <div style="padding:20px;">
+    <div style="font-size:20px;font-weight:800;margin-bottom:4px;">🔑 Unit 2 — Key Management Lifecycle</div>
+    <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:20px;">Key Generation → Storage → Backup → Rekeying → Revocation → Destruction</div>
+    <div id="keymgmt-display"></div>
+  </div>
+</div>
+
+<!-- UNIT 3: BIT OPS -->
+<div class="page" id="page-bitops">
+  <div style="padding:20px;">
+    <div style="font-size:20px;font-weight:800;margin-bottom:4px;">🔬 Unit 3 — Bit-Level Components</div>
+    <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:20px;">P-Boxes · S-Boxes · SPN Architecture · Confusion & Diffusion</div>
+    <div id="bitops-display"></div>
+  </div>
+</div>
+
+<!-- BLOCK MODES -->
+<div class="page" id="page-modes">
+  <div style="padding:20px;">
+    <div style="font-size:20px;font-weight:800;margin-bottom:4px;">📦 Block Cipher Modes of Operation</div>
+    <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:20px;">How block ciphers handle multiple blocks of data</div>
+    <div class="ctrl-row">
+      <div class="ctrl-grp"><span class="ctrl-lbl">Message</span><input type="text" class="ctrl-in" id="mode-msg" value="HELLO CRYPTO" style="width:140px;" oninput="renderModes()"></div>
+      <button class="btn btn-primary" onclick="renderModes()">⟳ Update</button>
+    </div>
+    <div id="modes-display"></div>
+  </div>
+</div>
+
+<!-- ATTACK LAB -->
+<div class="page" id="page-attacks">
+  <div style="padding:20px;">
+    <div style="font-size:20px;font-weight:800;margin-bottom:4px;color:var(--red);">⚔️ Attack Lab</div>
+    <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:20px;">Interactive cryptographic attack demonstrations</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;" id="attack-panels"></div>
+  </div>
+</div>
+
+<!-- UNIT 4: ADVANCED ASYMMETRIC -->
+<div class="page" id="page-asymadv">
+  <div style="padding:20px;">
+    <div style="font-size:20px;font-weight:800;margin-bottom:4px;color:var(--accent3);">⚔️ Unit 4 — Advanced Asymmetric Attacks</div>
+    <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:20px;">RSA structural attacks · ECC ECDLP visualization</div>
+    <div id="asymadv-display"></div>
+  </div>
+</div>
+
+<!-- UNIT 5: HASH ADVANCED -->
+<div class="page" id="page-hashadv">
+  <div style="padding:20px;">
+    <div style="font-size:20px;font-weight:800;margin-bottom:4px;color:var(--teal);">🔐 Unit 5 — Advanced Hashing & Authentication</div>
+    <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:20px;">SHA-512 · Birthday Paradox · DSS/DSA · Schnorr · CHAP · EAP</div>
+    <div id="hashadv-display"></div>
+  </div>
+</div>
+
+<!-- AUTH SYSTEMS -->
+<div class="page" id="page-auth">
+  <div style="padding:20px;">
+    <div style="font-size:20px;font-weight:800;margin-bottom:4px;">🛡️ Authentication Systems</div>
+    <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:20px;">Interactive protocol simulations</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;" id="auth-display"></div>
+  </div>
+</div>
+
+<!-- QUANTUM -->
+<div class="page" id="page-quantum">
+  <div style="padding:20px;">
+    <div style="font-size:20px;font-weight:800;margin-bottom:4px;color:var(--violet);">⚛️ Quantum Cryptography</div>
+    <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:20px;">BB84 · QKD · Shor's Algorithm · Post-Quantum</div>
+    <div id="quantum-display"></div>
+  </div>
+</div>
+
+<!-- UNIT 6: FRONTIERS -->
+<div class="page" id="page-frontiers">
+  <div style="padding:20px;">
+    <div style="font-size:20px;font-weight:800;margin-bottom:4px;color:var(--violet);">🚀 Unit 6 — Cryptographic Frontiers</div>
+    <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:20px;">Homomorphic Encryption · Secure MPC · Zero-Knowledge Proofs · Obfuscation</div>
+    <div id="frontiers-display"></div>
+  </div>
+</div>
+
+<!-- PKI & TLS -->
+<div class="page" id="page-pki">
+  <div style="padding:20px;">
+    <div style="font-size:20px;font-weight:800;margin-bottom:4px;color:var(--accent2);">🏛️ PKI & TLS</div>
+    <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:20px;">Certificate chains, TLS handshake, trust models</div>
+    <div id="pki-display"></div>
+  </div>
+</div>
+
+  </div>
+</div>
+
+<!-- Quick Jump Command Palette -->
+<div class="qj-modal hidden" id="quick-jump-modal" onclick="if(event.target===this)closeQuickJump()">
+  <div class="qj-dialog">
+    <div class="qj-head">
+      <span style="color:var(--accent);font-family:var(--mono);">🔍</span>
+      <input type="text" id="qj-input" placeholder="Jump to any algorithm, attack, or unit (e.g. RSA, AES, BB84, Shamir)…" oninput="renderQuickJump(this.value)">
+      <span class="nav-jump-kbd">Esc</span>
+    </div>
+    <div class="qj-list" id="qj-list"></div>
+  </div>
+</div>
+
+<!-- Frontend UI Scripts -->
+<script src="scripts/startup.js"></script>
+<script src="../logic/utils.js"></script>
+<script src="scripts/tracker.js"></script>
+<script src="scripts/router.js"></script>
+
+<!-- Cryptography Logic Modules (one per concept) -->
+<script src="../logic/caesar.js"></script>
+<script src="../logic/vigenere.js"></script>
+<script src="../logic/playfair.js"></script>
+<script src="../logic/hill.js"></script>
+<script src="../logic/railfence.js"></script>
+<script src="../logic/affine.js"></script>
+<script src="../logic/columnar.js"></script>
+<script src="../logic/otp.js"></script>
+<script src="../logic/aes.js"></script>
+<script src="../logic/des.js"></script>
+<script src="../logic/chacha.js"></script>
+<script src="../logic/feistel.js"></script>
+<script src="../logic/xor.js"></script>
+<script src="../logic/rsa.js"></script>
+<script src="../logic/elgamal.js"></script>
+<script src="../logic/rabin.js"></script>
+<script src="../logic/ecc.js"></script>
+<script src="../logic/dh.js"></script>
+<script src="../logic/hash.js"></script>
+<script src="../logic/hmac.js"></script>
+<script src="../logic/block-modes.js"></script>
+<script src="../logic/attacks.js"></script>
+<script src="../logic/auth.js"></script>
+<script src="../logic/quantum.js"></script>
+<script src="../logic/pki.js"></script>
+<script src="../logic/foundations.js"></script>
+<script src="../logic/key-management.js"></script>
+<script src="../logic/bit-ops.js"></script>
+<script src="../logic/asym-advanced.js"></script>
+<script src="../logic/hash-advanced.js"></script>
+<script src="../logic/frontiers.js"></script>
+<script src="../logic/shamir-secret-sharing.js"></script>
+
+<!-- App Initialization -->
+<script src="scripts/init.js"></script>
+</body>
+</html>
