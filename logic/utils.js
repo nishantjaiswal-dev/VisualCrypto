@@ -15,23 +15,21 @@ function prevPrime(n){let x=n-1;while(x>1&&!isPrime(x))x--;return x<2?2:x;}
 function rndPrime(){return PRIMES[Math.floor(Math.random()*PRIMES.length)];}
 
 function makePrimeInput(id,defaultVal,label,width,onchange){
-  return `<div style="display:flex;flex-direction:column;gap:2px;">
-    <div class="ctrl-lbl">${label} <span style="color:var(--accent);font-size:9px;">[prime]</span></div>
-    <div style="display:flex;align-items:center;gap:4px;">
-      <button onclick="adjPrime('${id}',-1)" style="background:var(--bg3);border:1px solid var(--border);color:var(--text2);border-radius:4px;width:22px;height:28px;cursor:pointer;font-size:14px;font-family:var(--mono);">‹</button>
+  return `<div style="display:flex;flex-direction:column;gap:2px;"><div class="ctrl-lbl">${label} <span style="color:var(--accent);font-size:9px;">[prime]</span></div>
+    <div style="display:flex;align-items:center;gap:4px;"><button onclick="adjPrime('${id}',-1)" style="background:var(--bg3);border:1px solid var(--border);color:var(--text2);border-radius:4px;width:22px;height:28px;cursor:pointer;font-size:14px;font-family:var(--mono);">‹</button>
       <input type="number" class="ctrl-in prime-input" id="${id}" value="${defaultVal}" style="width:${width||65}px;" oninput="validatePrime('${id}');${onchange||''}">
       <button onclick="adjPrime('${id}',1)" style="background:var(--bg3);border:1px solid var(--border);color:var(--text2);border-radius:4px;width:22px;height:28px;cursor:pointer;font-size:14px;font-family:var(--mono);">›</button>
     </div>
-    <div class="prime-hint ok" id="${id}-hint">✓ prime</div>
+    <div class="prime-hint ok" id="${id}-hint">prime</div>
     <div class="prime-suggest" id="${id}-suggest"></div>
   </div>`;
 }
 function validatePrime(id){
   const el=document.getElementById(id);const hint=document.getElementById(id+'-hint');const sug=document.getElementById(id+'-suggest');
   if(!el||!hint)return;const v=parseInt(el.value);
-  if(!v||v<2){el.className='ctrl-in prime-input invalid';hint.className='prime-hint err';hint.textContent='✗ enter a prime';if(sug)sug.innerHTML='';return;}
-  if(isPrime(v)){el.className='ctrl-in prime-input valid';hint.className='prime-hint ok';hint.textContent='✓ prime';if(sug)sug.innerHTML='';}
-  else{el.className='ctrl-in prime-input invalid';hint.className='prime-hint err';hint.textContent='✗ not prime';
+  if(!v||v<2){el.className='ctrl-in prime-input invalid';hint.className='prime-hint err';hint.textContent=' enter a prime';if(sug)sug.innerHTML='';return;}
+  if(isPrime(v)){el.className='ctrl-in prime-input valid';hint.className='prime-hint ok';hint.textContent=' prime';if(sug)sug.innerHTML='';}
+  else{el.className='ctrl-in prime-input invalid';hint.className='prime-hint err';hint.textContent=' not prime';
     const p=prevPrime(v),n=nextPrime(v);
     if(sug)sug.innerHTML=`<span style="font-size:10px;color:var(--text3);font-family:var(--mono);">Try:</span><button class="p-btn" onclick="document.getElementById('${id}').value=${p};validatePrime('${id}')">${p}</button><button class="p-btn" onclick="document.getElementById('${id}').value=${n};validatePrime('${id}')">${n}</button>`;}
 }

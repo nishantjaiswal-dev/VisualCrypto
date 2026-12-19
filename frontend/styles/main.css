@@ -334,3 +334,18 @@ canvas{max-width:100%;height:auto;}
   .nav-prog-pill{padding:4px 8px;font-size:10px;}
   .nav-jump-btn{padding:4px 8px;font-size:10px;}
 }
+
+/* === CLEAN TECHNICAL UI POLISH (NO-EMOJI BADGES & ELEVATION) === */
+.hero-author{font-size:12px!important;color:var(--text3)!important;margin-top:-18px;margin-bottom:20px!important;letter-spacing:.4px;}
+.mod-code{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.8px;padding:3px 8px;border-radius:4px;margin-bottom:10px;border:1px solid;text-transform:uppercase;}
+.mod-code.c-amber{color:var(--amber);background:rgba(255,179,71,0.1);border-color:rgba(255,179,71,0.28);}
+.mod-code.c-teal{color:var(--teal);background:rgba(56,217,192,0.1);border-color:rgba(56,217,192,0.28);}
+.mod-code.c-blue{color:var(--accent2);background:rgba(123,143,255,0.1);border-color:rgba(123,143,255,0.28);}
+.mod-code.c-violet{color:var(--violet);background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.28);}
+.mod-code.c-red{color:var(--red);background:rgba(255,95,126,0.1);border-color:rgba(255,95,126,0.28);}
+.mod-code.c-pink{color:var(--accent3);background:rgba(255,107,157,0.1);border-color:rgba(255,107,157,0.28);}
+.mod-card{box-shadow:0 4px 18px rgba(0,0,0,0.22);border-top:2px solid transparent;}
+.mod-card:hover{border-color:var(--border2);border-top-color:var(--accent);box-shadow:0 10px 26px rgba(0,0,0,0.38);}
+.qj-icon{font-family:var(--mono);font-size:10px;font-weight:700;width:44px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;background:var(--bg3);border:1px solid var(--border2);color:var(--accent);letter-spacing:.4px;flex-shrink:0;}
+.viz-box,.info-box,.atk-panel{box-shadow:0 4px 16px rgba(0,0,0,0.18);}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--accent);outline-offset:1px;}

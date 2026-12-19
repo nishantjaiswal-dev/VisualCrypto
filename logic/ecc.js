@@ -1,29 +1,23 @@
 function buildECC(c){
-  c.innerHTML=`<div class="sim-header"><div><div class="sim-title">📈 Elliptic Curve Cryptography</div><div class="sim-sub">Point operations over finite fields · y²=x³+ax+b</div></div></div>
-  <div class="sim-body">
-    <div class="theory-box"><h4>📖 Theory — Elliptic Curve Cryptography</h4><p><span class="t-tag asym">Asymmetric</span><span class="t-tag secure">Secure</span> Uses algebraic structure of elliptic curves over finite fields. Security relies on ECDLP: given P and Q=kP, finding k is computationally infeasible.</p><p class="t-formula">Curve: y²=x³+ax+b (mod p) · Point add: λ=(y₂−y₁)/(x₂−x₁) mod p · kP via double-and-add</p><p>256-bit ECC ≈ 3072-bit RSA — 10× smaller keys for equal security. Used in Bitcoin (secp256k1), TLS (P-256, X25519), and Signal (Curve25519). Point doubling uses the tangent slope; point addition uses the secant slope — both operations stay on the curve.</p></div>
-    <div class="ctrl-row">
-      <div class="ctrl-grp"><span class="ctrl-lbl">a</span><input class="ctrl-in" id="ec-a" value="-1" style="width:55px;" oninput="eccDraw()"></div>
+  c.innerHTML=`<div class="sim-header"><div><div class="sim-title">Elliptic Curve Cryptography</div><div class="sim-sub">Point operations over finite fields · y²=x³+ax+b</div></div></div>
+  <div class="sim-body"><div class="theory-box"><h4>Theory — Elliptic Curve Cryptography</h4><p><span class="t-tag asym">Asymmetric</span><span class="t-tag secure">Secure</span> Uses algebraic structure of elliptic curves over finite fields. Security relies on ECDLP: given P and Q=kP, finding k is computationally infeasible.</p><p class="t-formula">Curve: y²=x³+ax+b (mod p) · Point add: λ=(y₂−y₁)/(x₂−x₁) mod p · kP via double-and-add</p><p>256-bit ECC ≈ 3072-bit RSA — 10× smaller keys for equal security. Used in Bitcoin (secp256k1), TLS (P-256, X25519), and Signal (Curve25519). Point doubling uses the tangent slope; point addition uses the secant slope — both operations stay on the curve.</p></div>
+    <div class="ctrl-row"><div class="ctrl-grp"><span class="ctrl-lbl">a</span><input class="ctrl-in" id="ec-a" value="-1" style="width:55px;" oninput="eccDraw()"></div>
       <div class="ctrl-grp"><span class="ctrl-lbl">b</span><input class="ctrl-in" id="ec-b" value="1" style="width:55px;" oninput="eccDraw()"></div>
       ${makePrimeInput('ec-p',17,'Field prime p',70,'eccDraw()')}
       <button class="btn btn-primary" onclick="eccDraw()">⟳ Draw</button>
     </div>
-    <div class="viz-box">
-      <div class="viz-title">📈 Curve y²=x³+ax+b — Real Shape &amp; Finite Field Points</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;">
-        <div>
-          <div style="font-size:10px;color:var(--text3);font-family:var(--mono);margin-bottom:4px;">Real curve (ℝ) — shape reference</div>
+    <div class="viz-box"><div class="viz-title">Curve y²=x³+ax+b — Real Shape &amp; Finite Field Points</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;"><div><div style="font-size:10px;color:var(--text3);font-family:var(--mono);margin-bottom:4px;">Real curve (ℝ) — shape reference</div>
           <canvas id="ec-real" width="240" height="220" class="ecc-canvas" style="width:100%;"></canvas>
         </div>
-        <div>
-          <div style="font-size:10px;color:var(--text3);font-family:var(--mono);margin-bottom:4px;">Finite field F_p — integer points</div>
+        <div><div style="font-size:10px;color:var(--text3);font-family:var(--mono);margin-bottom:4px;">Finite field F_p — integer points</div>
           <canvas id="ec-canvas" width="240" height="220" class="ecc-canvas" style="width:100%;"></canvas>
         </div>
       </div>
       <div id="ec-point-list" style="margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--text2);line-height:1.8;"></div>
     </div>
-    <div class="viz-box"><div class="viz-title">➕ Point Addition Demo</div><div id="ec-ops" style="font-family:var(--mono);font-size:12px;line-height:2;"></div></div>
-    <div class="info-box"><h3>ℹ️ Elliptic Curve Cryptography</h3><p>ECC provides equivalent security to RSA with ~6× smaller keys (256-bit ECC ≈ 3072-bit RSA). The curve over finite field F_p forms a group under point addition. ECDH replaces DH, ECDSA replaces DSA. Used in TLS 1.3, Bitcoin, SSH.</p><div class="stat-row"><div class="stat-box"><span class="stat-val">256</span><span class="stat-lbl">Bits vs 3072 RSA</span></div><div class="stat-box"><span class="stat-val">ECDLP</span><span class="stat-lbl">Hard problem</span></div><div class="stat-box"><span class="stat-val">6×</span><span class="stat-lbl">Smaller keys</span></div></div></div>
+    <div class="viz-box"><div class="viz-title">Point Addition Demo</div><div id="ec-ops" style="font-family:var(--mono);font-size:12px;line-height:2;"></div></div>
+    <div class="info-box"><h3>Elliptic Curve Cryptography</h3><p>ECC provides equivalent security to RSA with ~6× smaller keys (256-bit ECC ≈ 3072-bit RSA). The curve over finite field F_p forms a group under point addition. ECDH replaces DH, ECDSA replaces DSA. Used in TLS 1.3, Bitcoin, SSH.</p><div class="stat-row"><div class="stat-box"><span class="stat-val">256</span><span class="stat-lbl">Bits vs 3072 RSA</span></div><div class="stat-box"><span class="stat-val">ECDLP</span><span class="stat-lbl">Hard problem</span></div><div class="stat-box"><span class="stat-val">6×</span><span class="stat-lbl">Smaller keys</span></div></div></div>
   </div>`;eccDraw();
 }
 function eccDraw(){

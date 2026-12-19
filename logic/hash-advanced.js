@@ -3,108 +3,84 @@
    ========================================================= */
  
 function buildHashAdv() {
-  document.getElementById('hashadv-display').innerHTML = `<div class="theory-box"><h4>📖 Theory — SHA-512 Internals</h4><p><span class="t-tag hash">Hash</span><span class="t-tag secure">Secure</span> SHA-512 processes 1024-bit blocks through 80 rounds using 8 working variables (a–h), each 64 bits wide. Each round uses bitwise rotations, XOR, and two selection functions.</p><p class="t-formula">Ch(e,f,g)=(e∧f)⊕(¬e∧g) · Maj(a,b,c)=(a∧b)⊕(a∧c)⊕(b∧c) · T₁=h+Σ₁(e)+Ch+Kᵢ+Wᵢ</p><p>The 80 round constants Kᵢ are fractional parts of cube roots of the first 80 primes — "nothing up my sleeve" constants. The message schedule expands 16 input words to 80 via σ₀/σ₁ mixing, ensuring every input bit affects all output bits.</p></div>
+  document.getElementById('hashadv-display').innerHTML = `<div class="theory-box"><h4>Theory — SHA-512 Internals</h4><p><span class="t-tag hash">Hash</span><span class="t-tag secure">Secure</span> SHA-512 processes 1024-bit blocks through 80 rounds using 8 working variables (a–h), each 64 bits wide. Each round uses bitwise rotations, XOR, and two selection functions.</p><p class="t-formula">Ch(e,f,g)=(e∧f)⊕(¬e∧g) · Maj(a,b,c)=(a∧b)⊕(a∧c)⊕(b∧c) · T₁=h+Σ₁(e)+Ch+Kᵢ+Wᵢ</p><p>The 80 round constants Kᵢ are fractional parts of cube roots of the first 80 primes — "nothing up my sleeve" constants. The message schedule expands 16 input words to 80 via σ₀/σ₁ mixing, ensuring every input bit affects all output bits.</p></div>
   <!-- SHA-512 Structure -->
-  <div class="viz-box">
-    <div class="viz-title">🔢 SHA-512 — 1024-bit Block, 80 Rounds</div>
-    <div style="font-size:11px;color:var(--text2);font-family:var(--mono);margin-bottom:12px;">
-      SHA-512 operates on 1024-bit blocks with an 8×64-bit working state (a–h). Uses 80 constants derived from cube roots of first 80 primes.
+  <div class="viz-box"><div class="viz-title">SHA-512 — 1024-bit Block, 80 Rounds</div>
+    <div style="font-size:11px;color:var(--text2);font-family:var(--mono);margin-bottom:12px;">SHA-512 operates on 1024-bit blocks with an 8×64-bit working state (a–h). Uses 80 constants derived from cube roots of first 80 primes.
     </div>
-    <div class="ctrl-row">
-      
-
-<div class="ctrl-grp"><span class="ctrl-lbl">Input</span><input class="ctrl-in" id="sha512-in" value="abc" style="width:140px;" oninput="sha512Demo()"></div>
+    <div class="ctrl-row"><div class="ctrl-grp"><span class="ctrl-lbl">Input</span><input class="ctrl-in" id="sha512-in" value="abc" style="width:140px;" oninput="sha512Demo()"></div>
       <button class="btn btn-primary" onclick="sha512Demo()">⟳ Hash</button>
     </div>
     <div id="sha512-words" style="display:flex;gap:3px;flex-wrap:wrap;margin:10px 0;"></div>
     <div id="sha512-result" style="font-family:var(--mono);font-size:11px;line-height:2;"></div>
-    <div style="margin-top:10px;">
-      <div style="font-size:10px;color:var(--text3);font-family:var(--mono);margin-bottom:6px;">SHA-512 Output — 8 × 64-bit words (a–h final state)</div>
+    <div style="margin-top:10px;"><div style="font-size:10px;color:var(--text3);font-family:var(--mono);margin-bottom:6px;">SHA-512 Output — 8 × 64-bit words (a–h final state)</div>
       <div id="sha512-state" style="display:grid;grid-template-columns:repeat(8,1fr);gap:3px;"></div>
     </div>
-    <div class="stat-row" style="margin-top:10px;">
-      <div class="stat-box"><span class="stat-val">80</span><span class="stat-lbl">Rounds</span></div>
+    <div class="stat-row" style="margin-top:10px;"><div class="stat-box"><span class="stat-val">80</span><span class="stat-lbl">Rounds</span></div>
       <div class="stat-box"><span class="stat-val">512</span><span class="stat-lbl">Output bits</span></div>
       <div class="stat-box"><span class="stat-val">1024</span><span class="stat-lbl">Block size (bits)</span></div>
     </div>
   </div>
  
   <!-- Birthday Paradox -->
-  <div class="viz-box">
-    <div class="viz-title">🎂 Birthday Paradox & Hash Collisions</div>
-    <div style="font-size:11px;color:var(--text2);font-family:var(--mono);margin-bottom:12px;">
-      The birthday paradox: In a group of 23 people, P(shared birthday) > 50%. For hash functions: collision expected after ~2^(n/2) hashes — half the key length!
+  <div class="viz-box"><div class="viz-title">Birthday Paradox & Hash Collisions</div>
+    <div style="font-size:11px;color:var(--text2);font-family:var(--mono);margin-bottom:12px;">The birthday paradox: In a group of 23 people, P(shared birthday) > 50%. For hash functions: collision expected after ~2^(n/2) hashes — half the key length!
     </div>
-    <div class="theory-box"><h4>📖 Theory — Birthday Attack</h4><p><span class="t-tag hash">Hash Attack</span> Named after the Birthday Paradox: in a group of 23 people, over 50% chance two share a birthday. Hash collisions appear far sooner than exhaustive search suggests.</p><p class="t-formula">P(collision) ≈ 1 − e^(−k²/2N) · 50% at k ≈ 1.177·2^(n/2) samples · At k=2^(n/2): P ≈ 39.3%</p><p>An n-bit hash has N=2ⁿ outputs but collisions appear after ~2^(n/2) inputs. MD5 (128-bit) → 2⁶⁴ — broken. SHA-256 → 2¹²⁸ — safe. Salted passwords prevent batch birthday attacks across stolen databases.</p></div>
-    <div class="ctrl-row">
-      
-<div class="ctrl-grp"><span class="ctrl-lbl">Hash bits (n)</span><input type="range" min="8" max="64" value="16" id="bday-bits" oninput="document.getElementById('bday-bv').textContent=this.value;bdayCalc()" style="width:100px;"><span id="bday-bv" style="font-family:var(--mono);color:var(--amber);">16</span></div>
+    <div class="theory-box"><h4>Theory — Birthday Attack</h4><p><span class="t-tag hash">Hash Attack</span> Named after the Birthday Paradox: in a group of 23 people, over 50% chance two share a birthday. Hash collisions appear far sooner than exhaustive search suggests.</p><p class="t-formula">P(collision) ≈ 1 − e^(−k²/2N) · 50% at k ≈ 1.177·2^(n/2) samples · At k=2^(n/2): P ≈ 39.3%</p><p>An n-bit hash has N=2ⁿ outputs but collisions appear after ~2^(n/2) inputs. MD5 (128-bit) → 2⁶⁴ — broken. SHA-256 → 2¹²⁸ — safe. Salted passwords prevent batch birthday attacks across stolen databases.</p></div>
+    <div class="ctrl-row"><div class="ctrl-grp"><span class="ctrl-lbl">Hash bits (n)</span><input type="range" min="8" max="64" value="16" id="bday-bits" oninput="document.getElementById('bday-bv').textContent=this.value;bdayCalc()" style="width:100px;"><span id="bday-bv" style="font-family:var(--mono);color:var(--amber);">16</span></div>
       <button class="btn btn-primary" onclick="bdayCalc()">Calculate</button>
     </div>
     <div id="bday-result" style="font-family:var(--mono);font-size:12px;line-height:2;"></div>
     <div id="bday-balls" style="display:flex;flex-wrap:wrap;gap:2px;margin-top:10px;max-height:80px;overflow-y:auto;"></div>
-    <div style="margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--text3);">
-      This is why MD5 (128-bit) with 2^64 collision resistance is broken: modern GPUs compute 10^10 MD5/sec, collision in &lt;1 hour.
+    <div style="margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--text3);">This is why MD5 (128-bit) with 2^64 collision resistance is broken: modern GPUs compute 10^10 MD5/sec, collision in &lt;1 hour.
     </div>
   </div>
  
   <!-- DSS/DSA -->
-  <div class="viz-box"><div class="theory-box"><h4>📖 Theory — DSA (Digital Signature Algorithm)</h4><p><span class="t-tag asym">Asymmetric</span><span class="t-tag secure">Secure</span> NIST standard (FIPS 186, 1991) based on the Discrete Log Problem. Signs a hash using a random per-signature nonce k; verification checks consistency without revealing private key x.</p><p class="t-formula">Sign: r=(gᵏ mod p) mod q · s=k⁻¹(H(m)+xr) mod q · Verify: v=(gᵘ¹yᵘ² mod p) mod q, check v=r</p><p>Critical: k must be unique and secret per signature. Sony PS3 (2010) reused k across signatures — the private key was recovered in seconds. ECDSA (ECC-based DSA) is now the standard in TLS, Bitcoin, and code signing.</p></div>
-    <div class="viz-title">✍️ DSS / DSA — Digital Signature Standard</div>
-    <div style="font-size:11px;color:var(--text2);font-family:var(--mono);margin-bottom:12px;">
-      DSA signs messages using a private key; anyone with the public key can verify. Security relies on the discrete logarithm problem.
+  <div class="viz-box"><div class="theory-box"><h4>Theory — DSA (Digital Signature Algorithm)</h4><p><span class="t-tag asym">Asymmetric</span><span class="t-tag secure">Secure</span> NIST standard (FIPS 186, 1991) based on the Discrete Log Problem. Signs a hash using a random per-signature nonce k; verification checks consistency without revealing private key x.</p><p class="t-formula">Sign: r=(gᵏ mod p) mod q · s=k⁻¹(H(m)+xr) mod q · Verify: v=(gᵘ¹yᵘ² mod p) mod q, check v=r</p><p>Critical: k must be unique and secret per signature. Sony PS3 (2010) reused k across signatures — the private key was recovered in seconds. ECDSA (ECC-based DSA) is now the standard in TLS, Bitcoin, and code signing.</p></div>
+    <div class="viz-title">DSS / DSA — Digital Signature Standard</div>
+    <div style="font-size:11px;color:var(--text2);font-family:var(--mono);margin-bottom:12px;">DSA signs messages using a private key; anyone with the public key can verify. Security relies on the discrete logarithm problem.
     </div>
-    <div class="ctrl-row" style="flex-wrap:wrap;gap:16px;">
-      ${makePrimeInput('dsa-p', 23, 'Prime p', 70, 'dsaCompute()')}
+    <div class="ctrl-row" style="flex-wrap:wrap;gap:16px;">${makePrimeInput('dsa-p', 23, 'Prime p', 70, 'dsaCompute()')}
       ${makePrimeInput('dsa-q', 11, 'Prime q (divides p-1)', 70, 'dsaCompute()')}
-      <div class="ctrl-grp" style="flex-direction:column;gap:2px;">
-        <span class="ctrl-lbl">Message hash h</span>
+      <div class="ctrl-grp" style="flex-direction:column;gap:2px;"><span class="ctrl-lbl">Message hash h</span>
         <input class="ctrl-in" id="dsa-h" value="7" oninput="dsaCompute()" style="width:65px;">
       </div>
-      <button class="btn btn-primary" onclick="dsaCompute()" style="align-self:flex-end;margin-bottom:4px;">✍️ Sign & Verify</button>
+      <button class="btn btn-primary" onclick="dsaCompute()" style="align-self:flex-end;margin-bottom:4px;">Sign & Verify</button>
     </div>
     <div id="dsa-result" style="font-family:var(--mono);font-size:12px;line-height:2;margin-top:8px;"></div>
   </div>
  
   <!-- Schnorr Signatures -->
-  <div class="viz-box">
-    <div class="viz-title">⚡ Schnorr Signatures — Provably Secure, Simpler than DSA</div>
-    <div style="font-size:11px;color:var(--text2);font-family:var(--mono);margin-bottom:12px;">
-      Schnorr: simpler structure than DSA, provably secure under DL assumption in ROM, and supports key aggregation (used in Bitcoin Taproot).
+  <div class="viz-box"><div class="viz-title">Schnorr Signatures — Provably Secure, Simpler than DSA</div>
+    <div style="font-size:11px;color:var(--text2);font-family:var(--mono);margin-bottom:12px;">Schnorr: simpler structure than DSA, provably secure under DL assumption in ROM, and supports key aggregation (used in Bitcoin Taproot).
     </div>
-    <div class="ctrl-row">
-      ${makePrimeInput('schn-p', 23, 'Prime p', 70, 'schnorrDemo()')}
-      <button class="btn btn-primary" onclick="schnorrDemo()" style="align-self:flex-end;margin-bottom:4px;">⚡ Sign & Verify</button>
+    <div class="ctrl-row">${makePrimeInput('schn-p', 23, 'Prime p', 70, 'schnorrDemo()')}
+      <button class="btn btn-primary" onclick="schnorrDemo()" style="align-self:flex-end;margin-bottom:4px;">Sign & Verify</button>
     </div>
     <div id="schnorr-result" style="font-family:var(--mono);font-size:12px;line-height:2;margin-top:8px;"></div>
   </div>
  
   <!-- CHAP -->
-  <div class="viz-box">
-    <div class="viz-title">🤝 CHAP — Challenge-Handshake Authentication Protocol</div>
-    <div style="font-size:11px;color:var(--text2);font-family:var(--mono);margin-bottom:12px;">
-      CHAP never sends the password. Instead the server sends a random challenge; client hashes (password + challenge) and returns the hash. Prevents replay attacks.
+  <div class="viz-box"><div class="viz-title">CHAP — Challenge-Handshake Authentication Protocol</div>
+    <div style="font-size:11px;color:var(--text2);font-family:var(--mono);margin-bottom:12px;">CHAP never sends the password. Instead the server sends a random challenge; client hashes (password + challenge) and returns the hash. Prevents replay attacks.
     </div>
-    <div class="ctrl-row">
-      <div class="ctrl-grp"><span class="ctrl-lbl">Password</span><input class="ctrl-in" id="chap-pw" value="hunter2" style="width:120px;"></div>
+    <div class="ctrl-row"><div class="ctrl-grp"><span class="ctrl-lbl">Password</span><input class="ctrl-in" id="chap-pw" value="hunter2" style="width:120px;"></div>
       <button class="btn btn-primary" onclick="chapDemo()">▶ Run CHAP</button>
     </div>
     <div id="chap-result" style="font-family:var(--mono);font-size:11px;line-height:2;margin-top:8px;"></div>
   </div>
  
   <!-- EAP Overview -->
-  <div class="viz-box">
-    <div class="viz-title">📡 EAP — Extensible Authentication Protocol Methods</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-family:var(--mono);font-size:11px;">
-      ${[
-        { name: 'EAP-MD5', sec: '❌ Weak', desc: 'MD5 challenge-response. No mutual auth. Vulnerable to dictionary attacks.' },
-        { name: 'EAP-TLS', sec: '✅ Strong', desc: 'Mutual cert-based auth. Requires client certs. Gold standard for enterprise.' },
-        { name: 'EAP-TTLS', sec: '✅ Strong', desc: 'TLS tunnel + inner auth (PAP/CHAP). No client cert needed.' },
-        { name: 'PEAP', sec: '✅ Good', desc: 'TLS tunnel + MSCHAPv2. Widely deployed (WPA2-Enterprise).' },
-        { name: 'EAP-FAST', sec: '✅ Good', desc: 'Cisco PAC-based tunnel. Faster re-auth than PEAP.' },
-        { name: 'EAP-SIM', sec: '⚠️ Fair', desc: 'SIM card authentication for cellular. Used in 4G/5G.' },
-      ].map(e => `<div style="padding:8px;background:var(--bg3);border:1px solid var(--border);border-radius:5px;">
-        <div style="font-weight:700;color:var(--accent2);">${e.name} ${e.sec}</div>
+  <div class="viz-box"><div class="viz-title">EAP — Extensible Authentication Protocol Methods</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-family:var(--mono);font-size:11px;">${[
+        { name: 'EAP-MD5', sec: ' Weak', desc: 'MD5 challenge-response. No mutual auth. Vulnerable to dictionary attacks.' },
+        { name: 'EAP-TLS', sec: ' Strong', desc: 'Mutual cert-based auth. Requires client certs. Gold standard for enterprise.' },
+        { name: 'EAP-TTLS', sec: ' Strong', desc: 'TLS tunnel + inner auth (PAP/CHAP). No client cert needed.' },
+        { name: 'PEAP', sec: ' Good', desc: 'TLS tunnel + MSCHAPv2. Widely deployed (WPA2-Enterprise).' },
+        { name: 'EAP-FAST', sec: ' Good', desc: 'Cisco PAC-based tunnel. Faster re-auth than PEAP.' },
+        { name: 'EAP-SIM', sec: '[!] Fair', desc: 'SIM card authentication for cellular. Used in 4G/5G.' },
+      ].map(e => `<div style="padding:8px;background:var(--bg3);border:1px solid var(--border);border-radius:5px;"><div style="font-weight:700;color:var(--accent2);">${e.name} ${e.sec}</div>
         <div style="color:var(--text3);margin-top:2px;">${e.desc}</div>
       </div>`).join('')}
     </div>
@@ -132,8 +108,7 @@ async function sha512Demo() {
     stateEl.innerHTML = ['a','b','c','d','e','f','g','h'].map((v, i) => {
       const seg = h512.slice(i * 16, i * 16 + 16);
       const colors = ['var(--accent)', 'var(--accent2)', 'var(--accent3)', 'var(--amber)', 'var(--teal)', 'var(--violet)', 'var(--red)', 'var(--accent)'];
-      return `<div style="background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:5px;text-align:center;">
-        <div style="font-size:9px;color:var(--text3);">${v}</div>
+      return `<div style="background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:5px;text-align:center;"><div style="font-size:9px;color:var(--text3);">${v}</div>
         <div style="font-size:9px;font-weight:700;color:${colors[i]};">${seg.toUpperCase()}</div>
       </div>`;
     }).join('');
@@ -184,7 +159,7 @@ function dsaCompute() {
   if (!el) return;
   // Check q divides p-1
   if ((p - 1) % q !== 0) {
-    el.innerHTML = `<span style="color:var(--red);">⚠️ q must divide p-1. (${p}-1) % ${q} = ${(p-1) % q} ≠ 0. Try p=23, q=11.</span>`;
+    el.innerHTML = `<span style="color:var(--red);">[!] q must divide p-1. (${p}-1) % ${q} = ${(p-1) % q} ≠ 0. Try p=23, q=11.</span>`;
     return;
   }
   let g = 1;
@@ -193,7 +168,7 @@ function dsaCompute() {
     if (cand > 1) { g = cand; break; }
   }
   if (g <= 1) {
-    el.innerHTML = `<span style="color:var(--red);">⚠️ Could not find subgroup generator g &gt; 1 for p=${p}, q=${q}.</span>`;
+    el.innerHTML = `<span style="color:var(--red);">[!] Could not find subgroup generator g &gt; 1 for p=${p}, q=${q}.</span>`;
     return;
   }
   const x = Math.floor(Math.random() * (q - 2)) + 2; // private key
@@ -218,8 +193,8 @@ Sign: k=${k}, r = (g^k mod p) mod q = <span style="color:var(--accent)">${r}</sp
 Signature = <span style="color:var(--accent);font-weight:700;">(${r}, ${s})</span><br>
 Verify: w=${w}, u₁=${u1}, u₂=${u2}, v = ${v}<br>
 ${v === r
-  ? `<span style="color:var(--accent);">✅ v = r = ${v} — Signature VALID</span>`
-  : `<span style="color:var(--red);">❌ v = ${v} ≠ r = ${r} — Signature INVALID (computation artifact with small primes)</span>`}`;
+  ? `<span style="color:var(--accent);">v = r = ${v} — Signature VALID</span>`
+  : `<span style="color:var(--red);">v = ${v} ≠ r = ${r} — Signature INVALID (computation artifact with small primes)</span>`}`;
 }
  
 function schnorrDemo() {
@@ -240,7 +215,7 @@ Commit: r=${r_rand}, R = g^r mod p = <span style="color:var(--accent)">${R}</spa
 Challenge: e = H(R‖y) ≈ ${e}<br>
 Response: s = r - xe mod (p-1) = <span style="color:var(--accent)">${s}</span><br>
 Signature = <span style="color:var(--accent);font-weight:700;">(R=${R}, s=${s})</span><br>
-Verify: g^s · y^e mod p = ${verify} ${verify === R ? `= R ✓ <span style="color:var(--accent);">VALID</span>` : `≠ R (small-prime artifact)`}<br>
+Verify: g^s · y^e mod p = ${verify} ${verify === R ? `= R  <span style="color:var(--accent);">VALID</span>` : `≠ R (small-prime artifact)`}<br>
 <span style="color:var(--text3);">Advantage over DSA: linear structure enables key aggregation (MuSig, Bitcoin Taproot)</span>`;
 }
  
@@ -256,7 +231,7 @@ async function chapDemo() {
     { actor: 'Client', color: 'var(--accent2)', msg: `Computes H(password ∥ challenge) = <span style="color:var(--accent)">${response.slice(0, 32)}…</span>` },
     { actor: 'Client', color: 'var(--accent2)', msg: `Sends response (hash only, password never sent!)` },
     { actor: 'Server', color: 'var(--teal)', msg: `Independently computes H(stored_hash ∥ challenge) = <span style="color:var(--accent)">${serverResponse.slice(0, 32)}…</span>` },
-    { actor: 'Server', color: 'var(--teal)', msg: `Compares → MATCH ✅ — Access Granted` },
+    { actor: 'Server', color: 'var(--teal)', msg: `Compares → MATCH  — Access Granted` },
     { actor: 'Security', color: 'var(--text3)', msg: `Replay attack fails: new challenge each time. No password on wire.` },
   ];
   el.innerHTML = '';

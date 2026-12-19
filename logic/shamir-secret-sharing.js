@@ -44,5 +44,5 @@ Polynomial: f(x) = ${coeffs.map((c,i)=>i===0?c:`${c}x^${i}`).join(' + ')} (mod $
 <br><span style="color:var(--amber);font-weight:700;">Shares (any ${k} of ${n} needed):</span><br>
 ${shares.map(([x,y])=>`  Share #${x}: <span style="color:var(--teal)">(${x}, ${y})</span>`).join('<br>')}<br>
 <br>Reconstruction using shares #1–#${k} (Lagrange):<br>
-Recovered S = <span style="color:${recovered===secret%p?'var(--accent)':'var(--red)'};font-weight:700;">${recovered}</span> ${recovered===secret%p?'✓':'✗'}`;
+Recovered S = <span style="color:${recovered===secret%p?'var(--accent)':'var(--red)'};font-weight:700;">${recovered}</span> ${recovered===secret%p?'':''}`;
 }
