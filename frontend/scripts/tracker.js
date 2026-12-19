@@ -2,18 +2,18 @@
    NAVIGATION, QUICK JUMP & PROGRESS TRACKER
    ========================================================= */
 const CATALOG = [
-  // Pages / Units
-  { id: 'foundations', type: 'page', group: 'Unit 1 · Foundations', title: 'Security Foundations', desc: 'CIA Triad, Attack Models, Dancing Men', icon: 'U1' },
-  { id: 'keymgmt',     type: 'page', group: 'Unit 2 · Key Mgmt',    title: 'Key Management',       desc: 'Lifecycle, MITM, Shamir 3-Pass, Conference Keys', icon: 'U2' },
-  { id: 'bitops',      type: 'page', group: 'Unit 3 · Bit Ops',     title: 'Bit-Level Components', desc: 'P-Box, S-Box, SPN, Confusion & Diffusion', icon: 'U3' },
-  { id: 'modes',       type: 'page', group: 'Symmetric',            title: 'Block Cipher Modes',   desc: 'ECB, CBC, CTR, OFB, CFB, GCM', icon: 'MOD' },
-  { id: 'attacks',     type: 'page', group: 'Attacks',              title: 'Attack Lab',           desc: 'Brute Force, Freq Analysis, Rainbow, Padding Oracle, Timing', icon: 'ATK' },
-  { id: 'asymadv',     type: 'page', group: 'Unit 4 · Attacks',     title: 'Asymmetric Adv. Lab',  desc: 'Small Primes, Low-e, Common Modulus, ECDLP', icon: 'U4' },
-  { id: 'hashadv',     type: 'page', group: 'Unit 5 · Hash & Auth', title: 'Hash & Auth Adv.',     desc: 'SHA-512, Birthday Paradox, DSA, Schnorr, CHAP, EAP', icon: 'U5' },
-  { id: 'auth',        type: 'page', group: 'Protocols',            title: 'Auth Systems',         desc: 'TOTP, Kerberos, OAuth 2.0, MFA', icon: 'AUTH' },
-  { id: 'quantum',     type: 'page', group: 'Quantum',              title: 'Quantum Crypto',       desc: 'BB84 QKD, Shor\'s Algorithm, NIST PQC', icon: 'QKD' },
-  { id: 'frontiers',   type: 'page', group: 'Unit 6 · Frontiers',   title: 'Crypto Frontiers',     desc: 'Homomorphic, MPC, ZKP, Obfuscation, Shamir Secret Sharing', icon: 'U6' },
-  { id: 'pki',         type: 'page', group: 'Protocols',            title: 'PKI & TLS',            desc: 'X.509 Certificate Chain, TLS 1.3 Handshake', icon: 'PKI' },
+  // Pages / Modules
+  { id: 'foundations', type: 'page', group: 'Foundations', title: 'Security Foundations', desc: 'CIA Triad, Attack Models, Dancing Men', icon: 'SEC' },
+  { id: 'keymgmt',     type: 'page', group: 'Key Mgmt',    title: 'Key Management',       desc: 'Lifecycle, MITM, Shamir 3-Pass, Conference Keys', icon: 'KEY' },
+  { id: 'bitops',      type: 'page', group: 'Bit Ops',     title: 'Bit-Level Components', desc: 'P-Box, S-Box, SPN, Confusion & Diffusion', icon: 'BIT' },
+  { id: 'modes',       type: 'page', group: 'Symmetric',   title: 'Block Cipher Modes',   desc: 'ECB, CBC, CTR, OFB, CFB, GCM', icon: 'MOD' },
+  { id: 'attacks',     type: 'page', group: 'Attacks',     title: 'Attack Lab',           desc: 'Brute Force, Freq Analysis, Rainbow, Padding Oracle, Timing', icon: 'ATK' },
+  { id: 'asymadv',     type: 'page', group: 'Attacks',     title: 'Asymmetric Adv. Lab',  desc: 'Small Primes, Low-e, Common Modulus, ECDLP', icon: 'RSA+' },
+  { id: 'hashadv',     type: 'page', group: 'Hash & Auth', title: 'Hash & Auth Adv.',     desc: 'SHA-512, Birthday Paradox, DSA, Schnorr, CHAP, EAP', icon: 'HSH+' },
+  { id: 'auth',        type: 'page', group: 'Protocols',   title: 'Auth Systems',         desc: 'TOTP, Kerberos, OAuth 2.0, MFA', icon: 'AUTH' },
+  { id: 'quantum',     type: 'page', group: 'Quantum',     title: 'Quantum Crypto',       desc: 'BB84 QKD, Shor\'s Algorithm, NIST PQC', icon: 'QKD' },
+  { id: 'frontiers',   type: 'page', group: 'Frontiers',   title: 'Crypto Frontiers',     desc: 'Homomorphic, MPC, ZKP, Obfuscation, Shamir Secret Sharing', icon: 'ZKP' },
+  { id: 'pki',         type: 'page', group: 'Protocols',   title: 'PKI & TLS',            desc: 'X.509 Certificate Chain, TLS 1.3 Handshake', icon: 'PKI' },
   // Simulator Algorithms (in sidebar order)
   { id: 'caesar',    type: 'sim', group: 'Classical',  title: 'Caesar Cipher',           desc: 'Shift substitution, brute force', icon: 'CSR' },
   { id: 'vigenere',  type: 'sim', group: 'Classical',  title: 'Vigenère Cipher',         desc: 'Polyalphabetic repeating key', icon: 'VIG' },
